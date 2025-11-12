@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Initial Training for New SMLC Therapists</title>
+<style>
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    text-align: center;
+    padding: 50px;
+    background-color: #f9f9f9;
+    color: #333;
+  }
+  h1 {
+    font-size: 28px;
+    font-weight: 600;
+    margin-bottom: 20px;
+  }
+  p.description {
+    font-size: 18px;
+    line-height: 1.6;
+    max-width: 800px;
+    margin: 0 auto 40px auto;
+  }
+  a.button {
+    text-decoration: none;
+    color: white;
+    background-color: #4CAF50;
+    padding: 14px 28px;
+    border-radius: 5px;
+    font-size: 18px;
+    display: inline-block;
+    margin-top: 20px;
+    pointer-events: auto;
+    transition: background-color 0.3s;
+  }
+  a.button:hover {
+    background-color: #45a049;
+  }
+  a.button.disabled {
+    background-color: grey;
+    pointer-events: none;
+    cursor: not-allowed;
+  }
+  #formLink {
+    margin-top: 20px;
+    font-size: 20px;
+  }
+  #reminder {
+    font-size: 16px;
+    color: #555;
+    margin-bottom: 10px;
+  }
+</style>
+</head>
+<body>
+
+<h1>Welcome to the Initial Training for New SMLC Therapists!</h1>
+
+<p class="description">
+In this video, we’ll introduce you to the training program, covering its framework, objectives, requirements, and grading rubrics, so you’ll have a clear understanding of what to expect and how your progress will be assessed.<br><br>
+You’ll also get to know SMLC—its history, mission, purpose, clients, interventions, and philosophy—so you can see the heart of the organization you’ll be part of and the values that guide our work with children and families.<br><br>
+Let’s get started!
+</p>
+
+<!-- First video link -->
+<p>
+  <a class="button" href="https://drive.google.com/file/d/1lCyCyxyN8LPNpq9LgTpAD_Um_fD3kXDk/view?usp=sharing" target="_blank" id="firstVideo">
+    Click here to watch video for the Topic 1: Training Program Introduction
+  </a>
+</p>
+
+<!-- Reminder for second video -->
+<div id="reminder">
+  The second video link will become clickable after you watch the first video. <br>
+  <strong>Note:</strong> Refreshing the page will restart the waiting process.
+</div>
+
+<!-- Second video link (initially disabled) -->
+<div id="formLink">
+  <a id="nextVideo" class="button disabled" href="https://drive.google.com/file/d/1Bhv3yCgVu00U7XKkf1hUxdp6SGYJP80e/view?usp=sharing" target="_blank">
+    Click here to watch video for Topic 1: SMLC Profile and SOPs
+  </a>
+</div>
+
+<script>
+const nextVideo = document.getElementById('nextVideo');
+const firstVideo = document.getElementById('firstVideo');
+let unlockTimer; // store timer ID to prevent multiple timers
+
+firstVideo.addEventListener('click', () => {
+  // If a timer is already running, clear it
+  if (unlockTimer) clearTimeout(unlockTimer);
+
+  nextVideo.classList.add('disabled'); // keep disabled during countdown
+
+  // Start 15-minute countdown (15 * 60 * 1000 ms)
+  unlockTimer = setTimeout(() => {
+    nextVideo.classList.remove('disabled'); // unlock after 15 minutes
+  }, 15 * 60 * 1000);
+});
+</script>
+
+</body>
+</html>
